@@ -93,7 +93,7 @@ void esp_zb_app_signal_handler(esp_zb_app_signal_t *signal_struct)
                     allow_sleep = false;
                     break;
                 case CO2_MEASUREMENT_DONE:
-                    allow_sleep = true;
+                    allow_sleep = false;
                     break;
             }
         }
@@ -153,7 +153,9 @@ void app_main(void)
     };
     ESP_ERROR_CHECK(nvs_flash_init());
     /* enable power saving */
-    if (CONFIG_PM_ENABLE) ESP_ERROR_CHECK(esp_zb_power_save_init());
+    #if CONFIG_PM_ENABLE
+    ESP_ERROR_CHECK(esp_zb_power_save_init());
+    #endif
     // zb_deep_sleep_init();
     /* load Zigbee light_bulb platform config to initialization */
     ESP_ERROR_CHECK(esp_zb_platform_config(&config));
