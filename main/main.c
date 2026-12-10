@@ -153,7 +153,7 @@ void app_main(void)
     };
     ESP_ERROR_CHECK(nvs_flash_init());
     /* enable power saving */
-    ESP_ERROR_CHECK(esp_zb_power_save_init());
+    if (CONFIG_PM_ENABLE) ESP_ERROR_CHECK(esp_zb_power_save_init());
     // zb_deep_sleep_init();
     /* load Zigbee light_bulb platform config to initialization */
     ESP_ERROR_CHECK(esp_zb_platform_config(&config));
